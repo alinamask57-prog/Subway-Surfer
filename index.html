@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#07111f">
+  <title>Metro Rush</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="gameShell">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hudBox">
+        <span>SCORE</span>
+        <strong id="score">0</strong>
+      </div>
+
+      <div class="hudBox centerHud">
+        <span>DISTANCE</span>
+        <strong id="distance">0 m</strong>
+      </div>
+
+      <div class="hudBox rightHud">
+        <span>COINS</span>
+        <strong id="coins">0</strong>
+      </div>
+
+      <div id="speedBox">
+        ⚡ <span id="speed">0</span> km/h
+      </div>
+
+      <div id="powerStatus"></div>
+
+      <button id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+    </div>
+
+    <section id="startScreen" class="screen">
+      <div class="logoMark">
+        <div class="logoRail"></div>
+        <div class="logoRunner">●</div>
+      </div>
+
+      <h1>METRO <span>RUSH</span></h1>
+      <p class="tagline">Run • Dodge • Collect</p>
+      <p class="subTagline">An original endless metro adventure</p>
+
+      <button id="playBtn" class="mainBtn">PLAY</button>
+
+      <div class="bestStart">
+        BEST SCORE: <strong id="startBest">0</strong>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen hidden">
+      <h2>PAUSED</h2>
+      <p>Take a breath, runner.</p>
+      <button id="resumeBtn" class="mainBtn">RESUME</button>
+      <button id="pauseRestartBtn" class="secondaryBtn">RESTART</button>
+    </section>
+
+    <section id="gameOverScreen" class="screen hidden">
+      <div class="gameOverIcon">✦</div>
+      <h2>GAME OVER</h2>
+
+      <div class="results">
+        <div>
+          <span>FINAL SCORE</span>
+          <strong id="finalScore">0</strong>
+        </div>
+        <div>
+          <span>COINS</span>
+          <strong id="finalCoins">0</strong>
+        </div>
+        <div>
+          <span>BEST SCORE</span>
+          <strong id="bestScore">0</strong>
+        </div>
+      </div>
+
+      <button id="restartBtn" class="mainBtn">RESTART</button>
+      <button id="menuBtn" class="secondaryBtn">MAIN MENU</button>
+    </section>
+
+    <div id="mobileControls" class="hidden">
+      <button data-action="left">◀</button>
+      <button data-action="jump">▲</button>
+      <button data-action="slide">▼</button>
+      <button data-action="right">▶</button>
+    </div>
+
+    <div id="hintBar" class="hidden">
+      <span>← A / D →</span>
+      <span>SPACE / W = JUMP</span>
+      <span>S / ↓ = SLIDE</span>
+      <span>P = PAUSE</span>
+    </div>
+
+    <div id="flash"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
